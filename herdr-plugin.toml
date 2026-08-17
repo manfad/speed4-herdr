@@ -1,0 +1,43 @@
+# speed4.journey — the journey, in a herdr pane.
+#
+# THIN CHROME. Everything on screen is `sf-tui --sidebar`, which follows the
+# journey on its own with a 2s `fingerprint` poll. This manifest declares four
+# small Bun scripts, and all four of them only ever open, close, restore or
+# repoint that one pane. There is no `.sf` listener here, no socket, no polling
+# of the store — the strip already reads.
+
+id = "speed4.journey"
+name = "speed4 journey"
+version = "0.1.0"
+# 0.8.0 is what `plugin pane open --placement split --direction right` and the
+# `pane.focused` event hook need. Raise it, never lower it.
+min_herdr_version = "0.8.0"
+description = "The speed4 journey as a read-only anchor list, live, in a split"
+# No Windows: the pane runs `sf-tui`, which is a POSIX shell launcher.
+platforms = ["linux", "macos"]
+
+# The pane. A supervisor around `sf-tui --sidebar <root>` — see open.ts for why
+# it is not just the strip itself.
+[[panes]]
+id = "journey"
+title = "journey"
+placement = "split"
+command = ["bun", "open.ts"]
+
+# Put the pane back where it was after a restart, and nowhere else. See
+# startup.ts: this restores, it does not decide to split somebody's layout.
+[[startup]]
+command = ["bun", "startup.ts"]
+
+# The one action. Bind it to a key; see README.md.
+[[actions]]
+id = "toggle"
+title = "Toggle journey pane"
+contexts = ["workspace"]
+command = ["bun", "toggle.ts"]
+
+# Follow the reader between projects. Same journey → does nothing, which is the
+# overwhelming majority of focus changes.
+[[events]]
+on = "pane.focused"
+command = ["bun", "retarget.ts"]
