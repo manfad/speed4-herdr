@@ -57,20 +57,20 @@ correct behaviour is to do nothing, which is exactly what a screenshot cannot sh
 ## Install
 
 ```sh
-herdr plugin install manfad/speed4/herdr-plugin
+herdr plugin install manfad/speed4-herdr
 ```
 
 For local development, link the checkout instead:
 
 ```sh
-herdr plugin link /Users/manfad/speed4/herdr-plugin
+herdr plugin link /path/to/speed4-herdr
 ```
 
 ### It needs
 
 - [**bun**](https://bun.sh) — the four scripts are Bun files with no dependencies,
   so there is nothing to install and `plugin link` runs no build.
-- **`sf`** on PATH — the speed4 engine. Everything on screen came out of
+- **`sf`** on PATH — the speed4 engine ([github.com/manfad/speed4](https://github.com/manfad/speed4)). Everything on screen came out of
   `sf … --json`.
 - **`sf-tui`** on PATH — the reader. It ships in the speed4 checkout as
   `tui/sf-tui`:
